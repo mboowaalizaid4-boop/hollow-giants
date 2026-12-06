@@ -100,9 +100,9 @@ the report grades each system honestly.
 ## Support & commercial use
 
 - Code is MIT licensed (see LICENSE) - free for personal and commercial projects.
-- If you want a custom procedural world, a game-ready scene, or a white-label
-  version built for your product, the fastest route is the Maf6 store:
-  https://mboowaalizaid.gumroad.com
+- Template on Gumroad ($19): https://mboowaalizaid.gumroad.com/l/ytvaa
+- Custom procedural world ($149): https://mboowaalizaid.gumroad.com/l/scpdns
+- Everything else: https://mboowaalizaid.gumroad.com
 - Found it useful? A tip or a paid template keeps these worlds growing:
   https://mboowaalizaid.gumroad.com
 
