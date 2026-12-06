@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b120c;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#eef3e8}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(2,8,4,.38) 100%);mix-blend-mode:multiply}
+#hud{position:fixed;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:16px;gap:16px}
+.panel{pointer-events:auto;background:rgba(8,16,10,.58);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(220,255,210,.16);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#titlePanel{max-width:390px;padding:16px 18px}
+#titlePanel h1{margin:0;font-family:Georgia,serif;font-size:clamp(22px,3vw,34px);letter-spacing:.12em;font-weight:600}
+#titlePanel p{margin:8px 0 10px;color:#c7d2bd;line-height:1.45;font-size:13px}
+#stats{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.65;color:#bfe3b3;white-space:pre-line}
+#controlPanel{width:300px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+#controlPanel label{display:flex;flex-direction:column;gap:5px;color:#d7e2c9}
+#controlPanel label.check{flex-direction:row;align-items:center;gap:8px}
+#controlPanel select{background:#142017;color:#eef3e8;border:1px solid #35503a;border-radius:8px;padding:6px}
+#controlPanel input[type=range]{width:100%;accent-color:#8fd16a}
+.row{display:flex;gap:8px}
+button{background:linear-gradient(180deg,#2e5b34,#1d3d24);color:#f2f7ea;border:1px solid rgba(220,255,210,.25);border-radius:10px;padding:8px 11px;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.18)}
+button:active{transform:translateY(1px)}
+fieldset{border:1px solid rgba(220,255,210,.16);border-radius:12px;margin:0;padding:9px}
+legend{color:#bcd0a8;font-size:12px;padding:0 4px}
+.locs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.locs button{font-size:12px;padding:7px 6px}
+#crosshair{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 8px rgba(0,0,0,.7);display:none}
+body.locked #crosshair{display:block}
+#help{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 32px));padding:20px 22px;z-index:30}
+#help h2{margin-top:0;font-family:Georgia,serif}
+#help kbd{background:#24361f;border:1px solid #526b48;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-family:ui-monospace,monospace}
+.hidden{display:none!important}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#263d25,#081008 70%);z-index:50;transition:opacity .6s}
+#loading.done{opacity:0;pointer-events:none}
+.loadCard{width:min(420px,calc(100vw - 40px));text-align:center}
+.loadCard h2{font-family:Georgia,serif;letter-spacing:.08em}
+.loadCard p{color:#b9cbaa}
+.bar{height:10px;background:#162216;border:1px solid #335033;border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;width:2%;background:linear-gradient(90deg,#6dbb57,#c7e889);transition:width .3s}
+#touchUI{display:none}
+@media(pointer:coarse){
+  #touchUI{display:block}
+  body.touch #hud{padding:10px}
+  body.touch #titlePanel{max-width:250px;padding:10px 12px}
+  body.touch #titlePanel p{display:none}
+  body.touch #controlPanel{display:none}
+  body.touch #controlPanel.open{display:flex;position:fixed;right:10px;top:10px;max-height:80vh;overflow:auto}
+}
+#stick{position:fixed;left:22px;bottom:26px;width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);touch-action:none}
+#knob{position:absolute;left:34px;top:34px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.5)}
+#touchButtons{position:fixed;right:22px;bottom:30px;display:flex;flex-direction:column;gap:10px}
+#touchButtons button{width:64px;height:64px;border-radius:50%;font-size:12px}
+@media(max-width:760px){
+  #hud{flex-direction:column}
+  #titlePanel{max-width:calc(100vw - 32px)}
+  #controlPanel{width:calc(100vw - 32px);max-width:360px}
+  #titlePanel p{display:none}
+}

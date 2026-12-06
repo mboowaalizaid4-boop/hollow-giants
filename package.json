@@ -1,0 +1,13 @@
+{
+  "name": "the-hollow-giants",
+  "version": "1.0.0",
+  "description": "A mathematically generated old-growth forest: procedural species-specific trees, terrain, creek, sky and light. No downloaded assets.",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs 5173",
+    "audit": "node tools/audit-trees.mjs"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  }
+}

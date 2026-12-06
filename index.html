@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>The Hollow Giants — a mathematically generated forest</title>
+<link rel="stylesheet" href="./styles.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Procedurally generated forest renderer"></canvas>
+
+<div id="vignette"></div>
+
+<header id="hud">
+  <div class="panel" id="titlePanel">
+    <h1>THE HOLLOW GIANTS</h1>
+    <p>A forest built entirely from mathematics — species-specific growth, foliage, terrain, creek, sky and light. No images, no downloaded models.</p>
+    <div id="stats">initialising…</div>
+  </div>
+
+  <div class="panel" id="controlPanel">
+    <label>Quality
+      <select id="quality">
+        <option value="low">Low · mobile</option>
+        <option value="medium">Medium</option>
+        <option value="high" selected>High · desktop</option>
+        <option value="ultra">Ultra</option>
+      </select>
+    </label>
+    <label>Time of day <span id="timeLabel">10:30</span>
+      <input id="timeOfDay" type="range" min="0" max="24" step="0.05" value="10.5" />
+    </label>
+    <label>Weather
+      <select id="weather">
+        <option value="clear" selected>Clear</option>
+        <option value="broken">Broken cloud</option>
+        <option value="overcast">Overcast</option>
+        <option value="rain">Rain</option>
+        <option value="mist">Morning mist</option>
+      </select>
+    </label>
+    <label class="check"><input id="cycle" type="checkbox" /> Living day cycle (hold T = timelapse)</label>
+    <label>Wind <span id="windLabel">0.45</span>
+      <input id="wind" type="range" min="0" max="1.5" step="0.05" value="0.45" />
+    </label>
+    <label class="check"><input id="shadows" type="checkbox" checked /> Shadows</label>
+    <label class="check"><input id="shafts" type="checkbox" checked /> Light shafts</label>
+    <div class="row">
+      <button id="captureBtn" type="button">Capture PNG</button>
+      <button id="helpBtn" type="button">Controls</button>
+    </div>
+    <fieldset>
+      <legend>Locations</legend>
+      <div class="locs">
+        <button data-loc="spawn">Old-growth entrance</button>
+        <button data-loc="creek">Creek crossing</button>
+        <button data-loc="redwood">Redwood grove</button>
+        <button data-loc="oak">Oak hollow</button>
+        <button data-loc="birch">Birch stand</button>
+        <button data-loc="vista">Canopy vista</button>
+        <button data-loc="lake">Lake shore</button>
+        <button data-loc="kampala">Kampala hill</button>
+        <button data-loc="waterfall">Waterfall</button>
+        <button data-loc="cave">Cave</button>
+        <button data-loc="desert">Red desert</button>
+      </div>
+    </fieldset>
+  </div>
+</header>
+
+<div id="crosshair" aria-hidden="true"></div>
+
+<div id="help" class="panel hidden">
+  <h2>Exploration</h2>
+  <p><b>Click the forest</b> to capture the mouse.</p>
+  <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · <kbd>Esc</kbd> release mouse</p>
+  <p>Touch: left thumbstick moves, drag right side to look. Quality and time-of-day apply immediately (quality rebuilds foliage density).</p>
+  <button id="closeHelp" type="button">Close</button>
+</div>
+
+<div id="touchUI" aria-hidden="true">
+  <div id="stick"><div id="knob"></div></div>
+  <div id="touchButtons">
+    <button id="jumpBtn" type="button">Jump</button>
+    <button id="runBtn" type="button">Run</button>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="loadCard">
+    <h2>Growing the forest…</h2>
+    <p id="loadStep">seeding terrain</p>
+    <div class="bar"><span id="loadBar"></span></div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
