@@ -1,0 +1,37 @@
+name: Custom work request
+description: Ask Maf6 for a custom game, world or reskin (paid work)
+title: "[Order] "
+labels: ["order"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell me what you need. I reply with a quote and a delivery date. Payment is
+        arranged after you approve the quote (Gumroad or mobile money).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you need?
+      options:
+        - Reskin of Boda Rush for my brand
+        - Custom single-file HTML5 game
+        - Custom procedural 3D world
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What is it for, what should it look like, any deadline?
+    validations:
+      required: true
+  - type: input
+    id: budget
+    attributes:
+      label: Budget (USD or UGX)
+  - type: input
+    id: contact
+    attributes:
+      label: How should I reach you?
+      description: Email, WhatsApp or a link.
